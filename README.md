@@ -84,3 +84,4 @@ TRX-009 vérifie le refus d'un transfert au-delà du plafond journalier. Il n'es
 ## Limitation des inscriptions
 
 Une exécution complète crée environ 70 comptes. En développement, le simulateur limite les inscriptions à 100 par heure et par adresse. Si deux exécutions complètes se suivent de près, certains cas peuvent recevoir une réponse 429 sans que l'application soit en cause.
+# automatisations-cypress
