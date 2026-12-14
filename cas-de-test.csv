@@ -1,0 +1,47 @@
+﻿identifiant;fonctionnalité;titre;étapes;résultat attendu;chemin du script
+AUTH-001;Connexion;Connexion valide d'un abonné seedé;1. Ouvrir /connexion | 2. Saisir APP_USER et APP_PASSWORD | 3. Cliquer Se connecter;Accueil affiché avec « Bonjour, » suivi du prénom et le solde;/cypress/e2e/auth/AUTH-001.cy.js
+AUTH-002;Connexion;Mot de passe erroné;1. Ouvrir /connexion | 2. Saisir APP_USER et un mot de passe faux | 3. Cliquer Se connecter;Alerte « Numéro de téléphone ou mot de passe incorrect. » et maintien sur /connexion;/cypress/e2e/auth/AUTH-002.cy.js
+AUTH-003;Connexion;Numéro à 9 chiffres;1. Ouvrir /connexion | 2. Saisir un numéro à 9 chiffres | 3. Cliquer Se connecter;Message « Le numéro doit compter 10 chiffres. »;/cypress/e2e/auth/AUTH-003.cy.js
+AUTH-004;Connexion;Champs vides;1. Ouvrir /connexion | 2. Saisir seulement un numéro valide | 3. Cliquer Se connecter;Message « Saisissez votre mot de passe. »;/cypress/e2e/auth/AUTH-004.cy.js
+AUTH-005;Connexion;Accès protégé sans session;1. Sans session, ouvrir /profil;Redirection vers /connexion;/cypress/e2e/auth/AUTH-005.cy.js
+REG-001;Inscription;Inscription valide;1. Ouvrir /inscription | 2. Saisir prénom, nom, numéro unique et mot de passe fort | 3. Créer mon compte;Accueil connecté, solde 0 FCFA, wallet créé côté API;/cypress/e2e/inscription/REG-001.cy.js
+REG-002;Inscription;Numéro déjà inscrit;1. Créer un compte par API | 2. Ouvrir /inscription | 3. Saisir le même numéro | 4. Créer mon compte;Message « Ce numéro de téléphone est déjà inscrit. » avec lien Se connecter;/cypress/e2e/inscription/REG-002.cy.js
+REG-003;Inscription;Champs vides;1. Ouvrir /inscription | 2. Soumettre le formulaire vide;Quatre messages de champ (prénom, nom, numéro 10 chiffres, mot de passe);/cypress/e2e/inscription/REG-003.cy.js
+REG-004;Inscription;Mot de passe trop faible;1. Remplir prénom, nom, numéro | 2. Saisir 12345678 | 3. Créer mon compte;Message « Le mot de passe ne respecte pas les règles. »;/cypress/e2e/inscription/REG-004.cy.js
+REG-005;Inscription;Numéro à 9 chiffres;1. Remplir prénom, nom, mot de passe | 2. Saisir un numéro à 9 chiffres | 3. Créer mon compte;Erreur sur le champ numéro (10 chiffres attendus);/cypress/e2e/inscription/REG-005.cy.js
+HOME-001;Accueil;Solde et devise affichés;1. Se connecter avec APP_USER;Solde identique à l'API et devise FCFA visible;/cypress/e2e/accueil/HOME-001.cy.js
+HOME-002;Accueil;Navigation principale;1. Se connecter | 2. Cliquer Envoyer de l'argent | 3. Revenir | 4. Cliquer Historique;Navigation vers /envoyer puis /historique;/cypress/e2e/accueil/HOME-002.cy.js
+HOME-003;Accueil;Numéro sur la carte de solde;1. Se connecter avec APP_USER;Numéro de l'abonné affiché sur la carte de solde, conforme à l'API;/cypress/e2e/accueil/HOME-003.cy.js
+HOME-004;Accueil;Compte sans opération;1. Se connecter avec APP_EMPTY_USER;État vide « Aucune opération pour l'instant »;/cypress/e2e/accueil/HOME-004.cy.js
+TRX-001;Envoi d'argent;Envoi valide avec motif;1. Saisir destinataire | 2. Montant 1 000 et motif | 3. Confirmer par glissement/Entrée;Reçu avec référence TR, frais 0 XOF, soldes débités/crédités;/cypress/e2e/transaction/TRX-001.cy.js
+TRX-002;Envoi d'argent;Envoi sans motif;1. Destinataire | 2. Montant 500 sans motif | 3. Confirmer;Récapitulatif avec motif « — », reçu sans motif, soldes corrects;/cypress/e2e/transaction/TRX-002.cy.js
+TRX-003;Envoi d'argent;Montant sous le minimum;1. Destinataire | 2. Saisir 50;Erreur « Le montant minimum d'un transfert est 100 XOF. » et bouton désactivé;/cypress/e2e/transaction/TRX-003.cy.js
+TRX-004;Envoi d'argent;Montant au-dessus du maximum;1. Destinataire | 2. Saisir 1 600 000;Erreur « Le montant maximum d'un transfert est 1 500 000 XOF. »;/cypress/e2e/transaction/TRX-004.cy.js
+TRX-005;Envoi d'argent;Solde insuffisant;1. Se connecter avec APP_LOW_BALANCE_USER | 2. Destinataire | 3. Saisir 20 000;Erreur « Le solde disponible ne couvre pas le montant demandé. »;/cypress/e2e/transaction/TRX-005.cy.js
+TRX-006;Envoi d'argent;Destinataire inconnu;1. Destinataire non inscrit | 2. Montant valide | 3. Confirmer;Alerte « Aucun wallet n'est associé au numéro … » (recipient_not_found);/cypress/e2e/transaction/TRX-006.cy.js
+TRX-007;Envoi d'argent;Transfert vers soi-même;1. Saisir son propre numéro comme destinataire;Erreur « Le destinataire doit être différent de l'émetteur. »;/cypress/e2e/transaction/TRX-007.cy.js
+TRX-008;Envoi d'argent;Envoi depuis un contact récent;1. Créer un historique de transfert | 2. Depuis /envoyer cliquer le contact | 3. Montant 500 | 4. Confirmer;Destinataire prérempli, reçu affiché, soldes corrects;/cypress/e2e/transaction/TRX-008.cy.js
+TRX-009;Envoi d'argent;Plafond journalier dépassé (conditionnel);1. Alimenter 3 100 000 | 2. Deux transferts de 1 500 000 | 3. Tentative de 100;Alerte « Le plafond journalier de 3 000 000 XOF serait dépassé »;/cypress/e2e/transaction/TRX-009.cy.js
+HIST-001;Historique;Liste des opérations;1. Créer un dépôt et un transfert | 2. Ouvrir /historique;Lignes Dépôt et destinataire avec montants signés + et −;/cypress/e2e/historique/HIST-001.cy.js
+HIST-002;Historique;Détail d'une opération;1. Ouvrir /historique | 2. Cliquer un transfert;Ticket « Transfert envoyé », référence TR…, solde après l'opération;/cypress/e2e/historique/HIST-002.cy.js
+HIST-003;Historique;Filtres Entrées / Sorties;1. Ouvrir /historique | 2. Cliquer Entrées puis Sorties;Seuls les mouvements du sens choisi sont listés;/cypress/e2e/historique/HIST-003.cy.js
+HIST-004;Historique;Recherche par nom ou référence;1. Ouvrir /historique | 2. Saisir le nom du destinataire;Résultats filtrés sur le nom/reference/motif;/cypress/e2e/historique/HIST-004.cy.js
+HIST-005;Historique;Recherche sans résultat;1. Ouvrir /historique | 2. Saisir introuvable-xyz;« Aucune opération ne correspond à cette recherche. »;/cypress/e2e/historique/HIST-005.cy.js
+NOTIF-001;Notifications;Liste des notifications;1. Compte neuf avec dépôt et transfert reçu | 2. Ouvrir /notifications;Notifications bienvenue, dépôt et transfert affichées;/cypress/e2e/notifications/NOTIF-001.cy.js
+NOTIF-002;Notifications;Filtre non lues;1. Ouvrir /notifications | 2. Cliquer Non lues;Badge/compteur et liste restreinte aux non lues;/cypress/e2e/notifications/NOTIF-002.cy.js
+NOTIF-003;Notifications;Tout lire;1. Ouvrir /notifications | 2. Cliquer Tout lire;Compteur 0, badge disparu, notifications lues côté API;/cypress/e2e/notifications/NOTIF-003.cy.js
+NOTIF-004;Notifications;Ouvrir une notification de transfert;1. Cliquer une notification de transfert;Navigation vers /historique/… et notification marquée lue;/cypress/e2e/notifications/NOTIF-004.cy.js
+PROF-001;Profil;Informations et plafonds;1. Se connecter | 2. Ouvrir /profil;Nom, numéro, wallet Actif, XOF, plafonds affichés;/cypress/e2e/profil/PROF-001.cy.js
+PROF-002;Profil;Thème sombre puis clair;1. Ouvrir /profil | 2. Cliquer Sombre | 3. Recharger | 4. Cliquer Clair;Thème appliqué et conservé après rechargement;/cypress/e2e/profil/PROF-002.cy.js
+PROF-003;Profil;Déconnexion;1. Ouvrir /profil | 2. Cliquer Se déconnecter | 3. Ouvrir /profil;Retour /connexion et accès protégé refusé;/cypress/e2e/profil/PROF-003.cy.js
+OPS-001;Opérateur - dépôts;Dépôt nominal;1. Saisir le numéro | 2. Vérifier le titulaire | 3. Montant 5 000 | 4. Confirmer;Succès, ligne dans Dépôts de la session, solde API crédité;/cypress/e2e/operateur-depots/OPS-001.cy.js
+OPS-002;Opérateur - dépôts;Dépôt au-dessus du maximum;1. Saisir 2 500 000;« Le montant maximum d'un dépôt est 2 000 000 XOF. »;/cypress/e2e/operateur-depots/OPS-002.cy.js
+OPS-003;Opérateur - dépôts;Montant vide;1. Saisir un titulaire valide sans montant | 2. Créditer;« Saisissez le montant du dépôt. »;/cypress/e2e/operateur-depots/OPS-003.cy.js
+OPS-004;Opérateur - dépôts;Titulaire inconnu;1. Saisir un numéro non inscrit;« Aucun wallet n'est associé au numéro … »;/cypress/e2e/operateur-depots/OPS-004.cy.js
+OPS-005;Opérateur - dépôts;Dépôt visible par l'abonné;1. Dépôt UI de 5 000 | 2. Se connecter en abonné;Solde 5 000 FCFA affiché sur l'accueil;/cypress/e2e/operateur-depots/OPS-005.cy.js
+REV-001;Opérateur - annulations;Recherche d'un transfert;1. Créer un transfert | 2. Saisir sa référence | 3. Rechercher;Fiche avec émetteur, destinataire et montant;/cypress/e2e/operateur-annulations/REV-001.cy.js
+REV-002;Opérateur - annulations;Annulation nominale;1. Rechercher la référence | 2. Annuler le transfert | 3. Saisir un motif | 4. Confirmer;Statut Annulé, message de remboursement, statut API reversed;/cypress/e2e/operateur-annulations/REV-002.cy.js
+REV-003;Opérateur - annulations;Référence inconnue;1. Saisir TRZZZZZZZZZZ | 2. Rechercher;« Aucun transfert ne correspond à la référence … »;/cypress/e2e/operateur-annulations/REV-003.cy.js
+REV-004;Opérateur - annulations;Transfert déjà annulé;1. Annuler par API | 2. Rechercher la référence;Badge Annulé et absence du bouton Annuler le transfert;/cypress/e2e/operateur-annulations/REV-004.cy.js
+ACL-001;Accès et rôles;Abonné vers espace opérateur;1. Se connecter en abonné | 2. Ouvrir /operateur;Redirection vers l'accueil « / »;/cypress/e2e/acces/ACL-001.cy.js
+ACL-002;Accès et rôles;Opérateur vers espace abonné;1. Se connecter en opérateur | 2. Ouvrir « / »;Redirection vers /operateur/depots;/cypress/e2e/acces/ACL-002.cy.js

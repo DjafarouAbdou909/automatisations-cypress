@@ -1,0 +1,15 @@
+{
+  "name": "orange-money-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cas de test E2E Cypress du simulateur Orange Money, miroir de la suite Playwright",
+  "scripts": {
+    "test": "cypress run --browser chrome",
+    "test:headed": "cypress run --browser chrome --headed",
+    "open": "cypress open"
+  },
+  "devDependencies": {
+    "@testing-library/cypress": "10.1.3",
+    "cypress": "16.4.0"
+  }
+}
